@@ -26,6 +26,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Validate README and local Markdown links
+        if: false # Superseded by scripts/check_readme_links.py; retained for traceability.
         shell: bash
         run: |
           python3 - <<'PY'
@@ -65,3 +66,6 @@ jobs:
               sys.exit(1)
           print("README exists and all local Markdown links resolve.")
           PY
+
+      - name: Run standalone README link checker
+        run: python3 scripts/check_readme_links.py
