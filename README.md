@@ -57,7 +57,12 @@ expno4a
 expno4b
 ```
 
-The load-flow source files contain function definitions. Open `expno5.m` and `expno6.m` to inspect their function/code entry points and follow the MATLAB function/file naming requirements before execution.
+The load-flow files have different entry-point forms:
+
+- `expno5.m` begins with `function V = gauss_seidel_loadflow()`. The declared primary function name differs from the filename, so check MATLAB's function-file naming rules before invoking it; do not assume the file is a script.
+- `expno6.m` is a script, not a function. It begins with `clc; clear;`, so running it clears the MATLAB workspace. From the repository root, run it only in a clean, disposable session with `run('expno6.m')`.
+
+These instructions describe the source structure only; they do not certify that either load-flow implementation converges or produces validated numerical results.
 
 ## Technical notes and validation status
 
